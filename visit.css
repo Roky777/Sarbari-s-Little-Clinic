@@ -28,6 +28,22 @@ body {
   position:absolute;
   inset:0;
 }
+.portrait-prompt { display:none; }
+@media (orientation: landscape) {
+  #clinic,.game-launch--clinic { display:none; }
+  .portrait-prompt {
+    position:absolute;
+    inset:var(--safe-top) var(--safe-right) var(--safe-bottom) var(--safe-left);
+    display:grid;
+    place-items:center;
+    margin:0;
+    padding:24px;
+    color:#fff0c8;
+    text-align:center;
+    font-size:clamp(1.35rem,5vmin,2.3rem);
+    font-weight:700;
+  }
+}
 #clinic {
   overflow:hidden;
   isolation:isolate;
@@ -867,9 +883,11 @@ button:focus-visible { outline:3px solid #fffdeb; outline-offset:4px; }
 .fitted-knee.bend { transform-origin:45% 50%; animation:joint-flex .6s .5s ease both; }
 
 .room-light {
+  display:none;
   position:absolute; inset:0; pointer-events:none;
   background:linear-gradient(134deg,#26475755,transparent 53%),radial-gradient(ellipse at 66% 54%,#ffebad58,transparent 47%);
 }
+#clinic:is([data-mode="room"],[data-mode="goodbye"]) .room-light { display:block; }
 .welcoming[data-mode="room"] .room-light { animation:eyes-adjust 3.25s ease-out both; }
 .welcoming[data-mode="room"] :is(.room-leaf,.room-mud,.room-scrape,.saved-patch) { animation:entrance-findings .37s 1s both; }
 .welcoming[data-mode="room"] .doctor.home { animation:entrance-findings .5s .9s both; }

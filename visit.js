@@ -14,13 +14,14 @@ const curtain = document.querySelector('#curtain');
 const debugEnabled = new URLSearchParams(window.location.search).get('debug')==='1';
 const debugMenu = document.querySelector('#debug-menu');
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+const landscape = matchMedia('(orientation: landscape)');
 const key = 'little-world:little-clinic:rainy-visit';
 const saved = (()=>{try{return JSON.parse(localStorage.getItem(key))||{}}catch{return {}}})();
 const order = chapters.flat();
 const completed = new Set(Array.isArray(saved.completed)?saved.completed.filter(id=>order.includes(id)):[]);
 if(!completed.has('leg')) completed.delete('foot');
 let muted = typeof saved.muted==='boolean' ? saved.muted : (()=>{try{return JSON.parse(localStorage.getItem('little-world:little-clinic:visit'))?.muted===true;}catch{return false;}})();
-const audio = clinicAudio(muted,{roomVolume:.23,closeVolume:.105,score:'carefree',recorded:true});
+const audio = clinicAudio(muted,{roomVolume:.23,closeVolume:.105,score:'carefree',recorded:true,pauseWhen:landscape});
 let shown = new Set(completed);
 let state;
 let mode = 'start';
@@ -57,7 +58,7 @@ function nextGroup() {
 function available() {
   return nextGroup().filter(id=>id!=='foot'||completed.has('leg'));
 }
-// The stage is 1:2. Width follows the source PNG at the selected portrait height.
+// The play area is 1:2. Width follows the source PNG at the selected portrait height.
 const patient = {x:49,y:49,height:68,width:68*2*402/1050};
 const badgePositions = {
   hair:[12,25], sleeve:[12,42], arm:[12,57], hands:[88,57],
@@ -93,7 +94,7 @@ function roomPicture(welcome) {
   const receipt=roomCheck?button(roomCheck,'Finished. '+info[roomCheck].name,...badgePositions[roomCheck],11,
     'stamp checked chapter-'+chapterOf(roomCheck)+' new-check','<span class="stamp-face">'+icon('check')+'</span>')
     .replace('type="button"','type="button" disabled tabindex="-1"'):'';
-  return '<div class="room-light" aria-hidden="true"></div><div class="patient-shadow"></div>'+
+  return '<div class="patient-shadow"></div>'+
     (welcome?'<div class="arrival-track" aria-hidden="true"><i></i><i></i><i></i></div>':'')+
     (currentGroup.includes('cabinet')?'<div class="wall-cabinet" aria-hidden="true"></div>':'')+
     '<div class="patient-acting">'+asset('patient-tall',patient.x,patient.y,patient.width,'patient '+(welcome?'patient-enter':''))+
@@ -115,7 +116,7 @@ function directionPicture() {
       50,81,23,'big-play title-play','<span class="title-play-cap">'+icon('play')+'</span>');
 }
 function goodbyePicture() {
-  return '<div class="room-light" aria-hidden="true"></div><div class="goodbye-patient '+(state?.finished?'depart':'')+'">'+png('patient-tall')+'</div>'
+  return '<div class="goodbye-patient '+(state?.finished?'depart':'')+'">'+png('patient-tall')+'</div>'
     +asset('flying-doctor',17,74,23,'farewell-doctor '+(state?.finished?'farewell-rise':''))
     +(state?.finished
       ?(state.replay?button('replay','Visit again',50,76,17,'big-play',icon('replay')):'')
@@ -1390,7 +1391,7 @@ picture.addEventListener('click',event=>{
   }
 });
 document.addEventListener('keydown',event=>{
-  if(debugMenu.open) return;
+  if(landscape.matches||debugMenu.open) return;
   if(event.key==='Tab'||event.key==='Enter'||event.key===' ') keyboard=true;
   if(event.key==='Escape'&&mode==='work') throughCurtain(()=>openRoom());
 });
@@ -1420,7 +1421,7 @@ function setupDebugMenu() {
   ).join('');
   trigger.hidden=false;
   const open=()=>{
-    if(stage.inert||debugMenu.open) return;
+    if(landscape.matches||stage.inert||debugMenu.open) return;
     syncDebugMenu();
     debugMenu.showModal();
   };
@@ -1467,6 +1468,9 @@ function setupDebugMenu() {
   });
 }
 if(debugEnabled) setupDebugMenu();
+landscape.addEventListener('change',()=>{
+  if(landscape.matches && debugMenu.open) debugMenu.close();
+});
 function syncSound() {
   mute.setAttribute('aria-label',muted?'Unmute sound':'Mute sound');
   mute.setAttribute('aria-pressed',String(muted));

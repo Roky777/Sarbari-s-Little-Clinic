@@ -2,7 +2,7 @@ const assets = './assets/';
 const clips = ['touch', 'foam', 'brush', 'place', 'finish', 'bell', 'pulse', 'air', 'leaf', 'chomp', 'restore',
   'water', 'heart', 'fabric', 'latch', 'paper', 'shoe', 'sip', 'pump', 'rinsing', 'unwrap', 'splatter', 'tighten', 'exhale', 'muffled'];
 
-export function clinicAudio(initiallyMuted, {roomVolume = .46, closeVolume = roomVolume, score = 'morning', recorded = false} = {}) {
+export function clinicAudio(initiallyMuted, {roomVolume = .46, closeVolume = roomVolume, score = 'morning', recorded = false, pauseWhen} = {}) {
   const music = new Audio();
   music.loop = true;
   music.volume = roomVolume;
@@ -45,13 +45,14 @@ export function clinicAudio(initiallyMuted, {roomVolume = .46, closeVolume = roo
   }
 
   function update() {
-    if (active && !muted && !document.hidden) {
+    const silent = muted || document.hidden || pauseWhen?.matches;
+    if (active && !silent) {
       if (music.paused) music.play().catch(() => {});
       if (context?.state === 'suspended') context.resume().catch(() => {});
     } else {
       music.pause();
     }
-    if (level) level.gain.value = muted || document.hidden ? 0 : recorded ? .79 : .55;
+    if (level) level.gain.value = silent ? 0 : recorded ? .79 : .55;
   }
 
   function start() {
@@ -75,7 +76,7 @@ export function clinicAudio(initiallyMuted, {roomVolume = .46, closeVolume = roo
   }
 
   function play(key, rate = 1, volume = 1) {
-    if (!context || context.state !== 'running' || muted || document.hidden) return;
+    if (!context || context.state !== 'running' || muted || document.hidden || pauseWhen?.matches) return;
     const clip = effects.get(key);
     if (!clip) return;
     if (recorded && playing.size >= 5) {
@@ -100,6 +101,7 @@ export function clinicAudio(initiallyMuted, {roomVolume = .46, closeVolume = roo
   }
 
   document.addEventListener('visibilitychange', update);
+  pauseWhen?.addEventListener('change', update);
   return {
     start,
     prepare,
