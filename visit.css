@@ -9,47 +9,47 @@
 * { box-sizing:border-box; }
 [hidden] { display:none!important; }
 body {
-  --frame-gutter:clamp(6px,1.5vmin,14px);
-  --frame-top:max(var(--frame-gutter),env(safe-area-inset-top));
-  --frame-right:max(var(--frame-gutter),env(safe-area-inset-right));
-  --frame-bottom:max(var(--frame-gutter),env(safe-area-inset-bottom));
-  --frame-left:max(var(--frame-gutter),env(safe-area-inset-left));
-  --frame-max-height:min(calc((100vw - var(--frame-left) - var(--frame-right)) * 2),1080px);
+  --safe-top:env(safe-area-inset-top,0px);
+  --safe-right:env(safe-area-inset-right,0px);
+  --safe-bottom:env(safe-area-inset-bottom,0px);
+  --safe-left:env(safe-area-inset-left,0px);
+  --viewport-height:100vh;
+  --picture-width:min(calc(100vw - var(--safe-left) - var(--safe-right)),calc((var(--viewport-height) - var(--safe-top) - var(--safe-bottom)) / 2));
   position:fixed;
   inset:0;
   margin:0;
-  max-block-size:100dvh;
-  overflow:clip;
-  padding:var(--frame-top) var(--frame-right) var(--frame-bottom) var(--frame-left);
-  display:grid;
-  grid-template:minmax(0,1fr) / minmax(0,1fr);
-  place-items:center;
-  background:radial-gradient(ellipse at 50% 45%,#365e63,#162e39 84%);
+  height:var(--viewport-height);
+  overflow:hidden;
+}
+@supports (height:100dvh) {
+  body { --viewport-height:100dvh; }
 }
 #clinic,.game-launch--clinic {
-  grid-area:1 / 1;
-  height:100%;
-  max-height:var(--frame-max-height);
-  aspect-ratio:1/2;
-  border-radius:clamp(8px,1.8vmin,16px);
-  container-type:size;
-  box-shadow:0 0 0 1px #b4d3c65c,0 8px 32px #101f2b8c;
+  position:absolute;
+  inset:0;
 }
 #clinic {
-  position:relative;
   overflow:hidden;
   isolation:isolate;
   background:#83afa2 var(--room-art,url('./assets/sunbreak-room.webp')) 72% center/cover no-repeat;
   user-select:none;
 }
-#picture { position:absolute; inset:0; touch-action:none; }
+#picture,.clinic-launch-content {
+  position:absolute;
+  inset:var(--safe-top) var(--safe-right) var(--safe-bottom) var(--safe-left);
+  margin:auto;
+  width:var(--picture-width);
+  height:calc(2 * var(--picture-width));
+  container-type:size;
+}
+#picture { touch-action:none; }
 #picture.arriving { animation:enter .48s cubic-bezier(.2,.7,.3,1) both; }
 #clinic[data-mode="work"] #picture { transform-origin:var(--focus-x,50%) var(--focus-y,50%); }
 img { display:block; width:100%; pointer-events:none; -webkit-user-drag:none; }
 button { font:inherit; color:inherit; cursor:pointer; -webkit-tap-highlight-color:transparent; }
 button:focus-visible { outline:3px solid #fffdeb; outline-offset:4px; }
-.toolbar { position:absolute; z-index:20; inset:clamp(8px,3.3cqw,15px) 4% auto; display:flex; justify-content:space-between; pointer-events:none; }
-.corner { width:clamp(44px,11cqw,56px); aspect-ratio:1; border:1px solid #fff1cd; border-radius:29%; background:linear-gradient(#fff8e3,#f7e6bc); box-shadow:0 3px #446d6575,inset 0 2px #fffef0; color:#285653; pointer-events:auto; display:grid; place-items:center; }
+.toolbar { position:absolute; z-index:20; inset:calc(var(--safe-top) + clamp(8px,3.3vmin,15px)) calc(var(--safe-right) + 4vmin) auto calc(var(--safe-left) + 4vmin); display:flex; justify-content:space-between; pointer-events:none; }
+.corner { width:clamp(44px,11vmin,56px); aspect-ratio:1; border:1px solid #fff1cd; border-radius:29%; background:linear-gradient(#fff8e3,#f7e6bc); box-shadow:0 3px #446d6575,inset 0 2px #fffef0; color:#285653; pointer-events:auto; display:grid; place-items:center; }
 #sound { margin-left:auto; }
 .clinic-icon { display:block; width:60%; aspect-ratio:1; pointer-events:none; }
 .corner .clinic-icon { width:64%; }
@@ -70,7 +70,7 @@ button:focus-visible { outline:3px solid #fffdeb; outline-offset:4px; }
 .doctor.nod img { animation:nod .27s ease both; }
 .saved-patch,.saved-sock { z-index:2; }
 .scene-caption { position:absolute; top:clamp(11px,4cqw,18px); left:50%; translate:-50% 0; z-index:6; border-radius:27px; padding:.22em .76em .3em; background:#fff1d7; box-shadow:0 2px #273c4525; font-size:clamp(1rem,4.8cqw,1.5rem); font-weight:650; line-height:1.25; }
-.close-up { position:absolute; inset:0; isolation:isolate; background:linear-gradient(180deg,var(--wall) 0 73%,var(--surface) 73%); }
+.close-up { position:absolute; inset:0; isolation:isolate; }
 .close-up::before { content:""; position:absolute; width:75%; height:58%; left:12.5%; top:17%; border-radius:49%; background:var(--light); opacity:.25; filter:blur(32px); pointer-events:none; z-index:-1; }
 .close-up { --wall:#779eae; --surface:#527e91; --light:#bbd6de; }
 .mouth,.eye { --wall:#87aab9; }
@@ -150,9 +150,16 @@ button:focus-visible { outline:3px solid #fffdeb; outline-offset:4px; }
 .callout-guide { position:absolute; inset:0; z-index:4; pointer-events:none; }
 .callout-guide::before { position:absolute; content:""; border:2px solid #fff4cc; width:7%; aspect-ratio:1; border-radius:50%; translate:-50% -50%; opacity:0; }
 .callout-guide::before { left:var(--spot-x); top:var(--spot-y); }
-.close-up { background:#94beb3 var(--exam-art,url('./assets/window-close.webp')) left center/cover no-repeat; }
+#clinic[data-mode="work"] { background:#94beb3 var(--exam-art,url('./assets/window-close.webp')) left center/cover no-repeat; }
 .close-up::before { top:13%; left:2%; height:53%; width:91%; opacity:.18; background:#e1f6d9; transform:skewX(-20deg) rotate(-13deg); animation:window-light 8s ease-in-out infinite; }
-#clinic[data-scene="hands"] .close-up { background:#8db9ad var(--sink-art,url('./assets/window-sink.webp')) center/cover no-repeat; }
+#clinic[data-mode="work"][data-scene="hands"] { background:#8db9ad var(--sink-art,url('./assets/window-sink.webp')) center/cover no-repeat; }
+.close-up.hands::after {
+  content:""; position:absolute; inset:0; z-index:-2; pointer-events:none;
+  background:var(--sink-art,url('./assets/window-sink.webp')) center/cover no-repeat;
+  mask-image:linear-gradient(to right,transparent,#000 8% 92%,transparent),
+    linear-gradient(to bottom,transparent,#000 5% 95%,transparent);
+  mask-composite:intersect;
+}
 
 .jaw { width:92%; top:51%; }
 .tooth img { filter:drop-shadow(0 2px 1px #7e444936); }
@@ -332,7 +339,10 @@ button:focus-visible { outline:3px solid #fffdeb; outline-offset:4px; }
   box-shadow:0 2px #689e9270;
 }
 #clinic[data-mode="start"] {
-  background:#1e4844 var(--title-art,url('./assets/clinic-title.webp')) center/cover no-repeat;
+  background:#1e4844 var(--title-art,url('./assets/clinic-title.webp')) center var(--title-art-y,50%)/cover no-repeat;
+}
+@media (min-aspect-ratio:3/5) {
+  body { --title-art-y:28%; }
 }
 .clinic-label {
   position:absolute;
@@ -810,8 +820,14 @@ button:focus-visible { outline:3px solid #fffdeb; outline-offset:4px; }
 }
 #clinic[data-mode="start"]::before { background:linear-gradient(180deg,#112c3290,transparent 35% 79%,#132c33ae); }
 #clinic[data-mode="goodbye"]::before { background:radial-gradient(ellipse at 23% 45%,#ffe6ae94,transparent 65%); }
+#clinic[data-mode="work"][data-scene="hands"]::before {
+  inset:-28px;
+  background:inherit;
+  filter:blur(22px);
+}
 .close-up::before {
-  inset:0; width:auto; height:auto; transform:none; border-radius:0; filter:none;
+  inset:50% auto auto 50%; width:100vw; height:var(--viewport-height);
+  transform:translate(-50%,-50%); border-radius:0; filter:none;
   background:radial-gradient(ellipse at var(--light-x,50%) var(--light-y,47%),var(--light-warm,#fff0c991),transparent 51%),
     radial-gradient(ellipse at 51% 47%,transparent 31%,var(--light-shadow,#38597249) 108%);
   opacity:.78; animation:none;
@@ -1370,8 +1386,8 @@ button:focus-visible { outline:3px solid #fffdeb; outline-offset:4px; }
 #debug-open {
   position:absolute;
   z-index:21;
-  top:clamp(56px,16cqw,76px);
-  left:4%;
+  top:calc(var(--safe-top) + clamp(56px,16vmin,76px));
+  left:calc(var(--safe-left) + 4vmin);
   min-height:34px;
   padding:0 9px;
   border:1px solid #ffecc3;
@@ -1432,9 +1448,8 @@ button:focus-visible { outline:3px solid #fffdeb; outline-offset:4px; }
   --launch-accent:#9ac59a;
   --launch-deep:#3c8274;
   --launch-gold:#eec682;
-  position:relative;
-  inset:auto;
 }
+.game-launch--clinic .launch-backdrop { object-position:center var(--title-art-y,50%); }
 .game-launch--clinic::before {
   background:linear-gradient(180deg,#112c3290,transparent 35% 73%,#122e35b8);
 }

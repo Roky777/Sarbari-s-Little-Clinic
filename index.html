@@ -16,21 +16,23 @@
 <body>
   <section class="game-launch game-launch--clinic" aria-label="Sarbari’s Little Clinic loading screen">
     <img class="launch-backdrop" src="./assets/clinic-title.webp" alt="" fetchpriority="high" draggable="false">
-    <h1 class="clinic-label"><span>Sarbari’s Little</span> <strong>Clinic</strong></h1>
-    <div class="title-hover-shadow" aria-hidden="true"></div>
-    <div class="title-doctor" aria-hidden="true">
-      <img src="./assets/flying-doctor.webp" alt="" draggable="false">
-    </div>
-    <div class="launch-actions">
-      <div class="launch-loading">
-        <p class="launch-label" role="status">Loading…</p>
-        <div class="launch-track">
-          <span class="launch-fill" aria-hidden="true"></span>
-          <progress class="launch-meter" max="100" value="0" aria-label="Loading Sarbari’s Little Clinic"></progress>
-          <span class="launch-percent" aria-hidden="true">0%</span>
-        </div>
+    <div class="clinic-launch-content">
+      <h1 class="clinic-label"><span>Sarbari’s Little</span> <strong>Clinic</strong></h1>
+      <div class="title-hover-shadow" aria-hidden="true"></div>
+      <div class="title-doctor" aria-hidden="true">
+        <img src="./assets/flying-doctor.webp" alt="" draggable="false">
       </div>
-      <button type="button" class="launch-retry" hidden>Try again</button>
+      <div class="launch-actions">
+        <div class="launch-loading">
+          <p class="launch-label" role="status">Loading…</p>
+          <div class="launch-track">
+            <span class="launch-fill" aria-hidden="true"></span>
+            <progress class="launch-meter" max="100" value="0" aria-label="Loading Sarbari’s Little Clinic"></progress>
+            <span class="launch-percent" aria-hidden="true">0%</span>
+          </div>
+        </div>
+        <button type="button" class="launch-retry" hidden>Try again</button>
+      </div>
     </div>
   </section>
   <main id="clinic" aria-label="Sarbari’s Little Clinic" data-mode="start" data-launch-inert inert>
