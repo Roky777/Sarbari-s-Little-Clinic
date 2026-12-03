@@ -3,20 +3,43 @@
   font-family:"Launch Fredoka", "Trebuchet MS", system-ui, sans-serif;
   background:#1c3945;
   color:#234a56;
+  overflow:hidden;
   -webkit-text-size-adjust:100%;
 }
 * { box-sizing:border-box; }
 [hidden] { display:none!important; }
-body { margin:0; min-height:100dvh; display:grid; place-items:center; background:radial-gradient(ellipse at 50% 42%,#416e76,#203f50 75%); }
+body {
+  --frame-gutter:clamp(6px,1.5vmin,14px);
+  --frame-top:max(var(--frame-gutter),env(safe-area-inset-top));
+  --frame-right:max(var(--frame-gutter),env(safe-area-inset-right));
+  --frame-bottom:max(var(--frame-gutter),env(safe-area-inset-bottom));
+  --frame-left:max(var(--frame-gutter),env(safe-area-inset-left));
+  --frame-max-height:min(calc((100vw - var(--frame-left) - var(--frame-right)) * 2),1080px);
+  position:fixed;
+  inset:0;
+  margin:0;
+  max-block-size:100dvh;
+  overflow:clip;
+  padding:var(--frame-top) var(--frame-right) var(--frame-bottom) var(--frame-left);
+  display:grid;
+  grid-template:minmax(0,1fr) / minmax(0,1fr);
+  place-items:center;
+  background:radial-gradient(ellipse at 50% 45%,#365e63,#162e39 84%);
+}
+#clinic,.game-launch--clinic {
+  grid-area:1 / 1;
+  height:100%;
+  max-height:var(--frame-max-height);
+  aspect-ratio:1/2;
+  border-radius:clamp(8px,1.8vmin,16px);
+  container-type:size;
+  box-shadow:0 0 0 1px #b4d3c65c,0 8px 32px #101f2b8c;
+}
 #clinic {
   position:relative;
-  width:min(100vw,50dvh,540px);
-  aspect-ratio:1/2;
   overflow:hidden;
   isolation:isolate;
-  container-type:size;
   background:#83afa2 var(--room-art,url('./assets/sunbreak-room.webp')) 72% center/cover no-repeat;
-  box-shadow:0 12px 68px #142933a8;
   user-select:none;
 }
 #picture { position:absolute; inset:0; touch-action:none; }
@@ -25,7 +48,7 @@ body { margin:0; min-height:100dvh; display:grid; place-items:center; background
 img { display:block; width:100%; pointer-events:none; -webkit-user-drag:none; }
 button { font:inherit; color:inherit; cursor:pointer; -webkit-tap-highlight-color:transparent; }
 button:focus-visible { outline:3px solid #fffdeb; outline-offset:4px; }
-.toolbar { position:absolute; z-index:20; inset:max(13px,env(safe-area-inset-top)) 4% auto; display:flex; justify-content:space-between; pointer-events:none; }
+.toolbar { position:absolute; z-index:20; inset:clamp(8px,3.3cqw,15px) 4% auto; display:flex; justify-content:space-between; pointer-events:none; }
 .corner { width:clamp(44px,11cqw,56px); aspect-ratio:1; border:1px solid #fff1cd; border-radius:29%; background:linear-gradient(#fff8e3,#f7e6bc); box-shadow:0 3px #446d6575,inset 0 2px #fffef0; color:#285653; pointer-events:auto; display:grid; place-items:center; }
 #sound { margin-left:auto; }
 .clinic-icon { display:block; width:60%; aspect-ratio:1; pointer-events:none; }
@@ -46,7 +69,7 @@ button:focus-visible { outline:3px solid #fffdeb; outline-offset:4px; }
 .doctor.walking img { animation:step .25s infinite alternate ease-in-out; }
 .doctor.nod img { animation:nod .27s ease both; }
 .saved-patch,.saved-sock { z-index:2; }
-.scene-caption { position:absolute; top:max(16px,calc(env(safe-area-inset-top) + 2px)); left:50%; translate:-50% 0; z-index:6; border-radius:27px; padding:.22em .76em .3em; background:#fff1d7; box-shadow:0 2px #273c4525; font-size:clamp(1rem,4.8cqw,1.5rem); font-weight:650; line-height:1.25; }
+.scene-caption { position:absolute; top:clamp(11px,4cqw,18px); left:50%; translate:-50% 0; z-index:6; border-radius:27px; padding:.22em .76em .3em; background:#fff1d7; box-shadow:0 2px #273c4525; font-size:clamp(1rem,4.8cqw,1.5rem); font-weight:650; line-height:1.25; }
 .close-up { position:absolute; inset:0; isolation:isolate; background:linear-gradient(180deg,var(--wall) 0 73%,var(--surface) 73%); }
 .close-up::before { content:""; position:absolute; width:75%; height:58%; left:12.5%; top:17%; border-radius:49%; background:var(--light); opacity:.25; filter:blur(32px); pointer-events:none; z-index:-1; }
 .close-up { --wall:#779eae; --surface:#527e91; --light:#bbd6de; }
@@ -1347,7 +1370,7 @@ button:focus-visible { outline:3px solid #fffdeb; outline-offset:4px; }
 #debug-open {
   position:absolute;
   z-index:21;
-  top:max(68px,calc(env(safe-area-inset-top) + 62px));
+  top:clamp(56px,16cqw,76px);
   left:4%;
   min-height:34px;
   padding:0 9px;
@@ -1409,11 +1432,8 @@ button:focus-visible { outline:3px solid #fffdeb; outline-offset:4px; }
   --launch-accent:#9ac59a;
   --launch-deep:#3c8274;
   --launch-gold:#eec682;
-  inset:50% auto auto 50%;
-  width:min(100vw,50dvh,540px);
-  aspect-ratio:1/2;
-  translate:-50% -50%;
-  container-type:size;
+  position:relative;
+  inset:auto;
 }
 .game-launch--clinic::before {
   background:linear-gradient(180deg,#112c3290,transparent 35% 73%,#122e35b8);
