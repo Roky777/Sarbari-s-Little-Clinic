@@ -14,14 +14,14 @@ const curtain = document.querySelector('#curtain');
 const debugEnabled = new URLSearchParams(window.location.search).get('debug')==='1';
 const debugMenu = document.querySelector('#debug-menu');
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-const landscape = matchMedia('(orientation: landscape)');
+const portraitBlocked = matchMedia('(orientation: landscape) and (pointer: coarse) and (hover: none)');
 const key = 'little-world:little-clinic:rainy-visit';
 const saved = (()=>{try{return JSON.parse(localStorage.getItem(key))||{}}catch{return {}}})();
 const order = chapters.flat();
 const completed = new Set(Array.isArray(saved.completed)?saved.completed.filter(id=>order.includes(id)):[]);
 if(!completed.has('leg')) completed.delete('foot');
 let muted = typeof saved.muted==='boolean' ? saved.muted : (()=>{try{return JSON.parse(localStorage.getItem('little-world:little-clinic:visit'))?.muted===true;}catch{return false;}})();
-const audio = clinicAudio(muted,{roomVolume:.23,closeVolume:.105,score:'carefree',recorded:true,pauseWhen:landscape});
+const audio = clinicAudio(muted,{roomVolume:.23,closeVolume:.105,score:'carefree',recorded:true,pauseWhen:portraitBlocked});
 let shown = new Set(completed);
 let state;
 let mode = 'start';
@@ -1391,7 +1391,7 @@ picture.addEventListener('click',event=>{
   }
 });
 document.addEventListener('keydown',event=>{
-  if(landscape.matches||debugMenu.open) return;
+  if(portraitBlocked.matches||debugMenu.open) return;
   if(event.key==='Tab'||event.key==='Enter'||event.key===' ') keyboard=true;
   if(event.key==='Escape'&&mode==='work') throughCurtain(()=>openRoom());
 });
@@ -1421,7 +1421,7 @@ function setupDebugMenu() {
   ).join('');
   trigger.hidden=false;
   const open=()=>{
-    if(landscape.matches||stage.inert||debugMenu.open) return;
+    if(portraitBlocked.matches||stage.inert||debugMenu.open) return;
     syncDebugMenu();
     debugMenu.showModal();
   };
@@ -1468,8 +1468,8 @@ function setupDebugMenu() {
   });
 }
 if(debugEnabled) setupDebugMenu();
-landscape.addEventListener('change',()=>{
-  if(landscape.matches && debugMenu.open) debugMenu.close();
+portraitBlocked.addEventListener('change',()=>{
+  if(portraitBlocked.matches && debugMenu.open) debugMenu.close();
 });
 function syncSound() {
   mute.setAttribute('aria-label',muted?'Unmute sound':'Mute sound');

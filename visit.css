@@ -30,6 +30,12 @@ body {
 }
 .portrait-prompt { display:none; }
 @media (orientation: landscape) {
+  #clinic,.game-launch--clinic {
+    width:calc(var(--viewport-height) / 2);
+    margin-inline:auto;
+  }
+}
+@media (orientation: landscape) and (pointer: coarse) and (hover: none) {
   #clinic,.game-launch--clinic { display:none; }
   .portrait-prompt {
     position:absolute;
@@ -65,6 +71,9 @@ img { display:block; width:100%; pointer-events:none; -webkit-user-drag:none; }
 button { font:inherit; color:inherit; cursor:pointer; -webkit-tap-highlight-color:transparent; }
 button:focus-visible { outline:3px solid #fffdeb; outline-offset:4px; }
 .toolbar { position:absolute; z-index:20; inset:calc(var(--safe-top) + clamp(8px,3.3vmin,15px)) calc(var(--safe-right) + 4vmin) auto calc(var(--safe-left) + 4vmin); display:flex; justify-content:space-between; pointer-events:none; }
+@media (orientation: landscape) {
+  .toolbar { inset-inline:4%; }
+}
 .corner { width:clamp(44px,11vmin,56px); aspect-ratio:1; border:1px solid #fff1cd; border-radius:29%; background:linear-gradient(#fff8e3,#f7e6bc); box-shadow:0 3px #446d6575,inset 0 2px #fffef0; color:#285653; pointer-events:auto; display:grid; place-items:center; }
 #sound { margin-left:auto; }
 .clinic-icon { display:block; width:60%; aspect-ratio:1; pointer-events:none; }
