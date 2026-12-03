@@ -12,10 +12,10 @@ const visitSprites = [
 ];
 const paintedSprites = ['bell', 'dirt', 'germ', 'leaf', 'patch', 'soap', 'tooth-whole'];
 const decoded = new Map();
-const spritePath = (name, painted) => './assets/' + (painted ? 'painted/' : 'visit/') + name + '.' + spriteExtension;
+const spritePath = (name, painted) => './assets/' + name + '.' + spriteExtension;
 const backgroundPaths = {
-  'room-art': './assets/visit/sunbreak-room.webp',
-  'title-art': './assets/visit/clinic-title.webp',
+  'room-art': './assets/sunbreak-room.webp',
+  'title-art': './assets/clinic-title.webp',
   'exam-art': spritePath('window-close', false),
   'sink-art': spritePath('window-sink', false),
   'palm-art': spritePath('wash-palm-cuff', false),

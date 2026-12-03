@@ -1,4 +1,4 @@
-const assets = './assets/audio/';
+const assets = './assets/';
 const clips = ['touch', 'foam', 'brush', 'place', 'finish', 'bell', 'pulse', 'air', 'leaf', 'chomp', 'restore',
   'water', 'heart', 'fabric', 'latch', 'paper', 'shoe', 'sip', 'pump', 'rinsing', 'unwrap', 'splatter', 'tighten', 'exhale', 'muffled'];
 
@@ -27,7 +27,7 @@ export function clinicAudio(initiallyMuted, {roomVolume = .46, closeVolume = roo
     if (prepared) return prepared;
     const Offline = window.OfflineAudioContext || window.webkitOfflineAudioContext;
     const decoder = Offline ? new Offline(1, 1, 24000) : null;
-    const directory = recorded ? assets + 'recorded/' : assets;
+    const directory = assets;
     const tracks = recordings.map(async key => {
       const response = await fetchAudio(directory + key + '.wav');
       const data = await response.arrayBuffer();

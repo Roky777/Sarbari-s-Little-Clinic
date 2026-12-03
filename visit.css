@@ -15,7 +15,7 @@ body { margin:0; min-height:100dvh; display:grid; place-items:center; background
   overflow:hidden;
   isolation:isolate;
   container-type:size;
-  background:#83afa2 var(--room-art,url('./assets/visit/sunbreak-room.webp')) 72% center/cover no-repeat;
+  background:#83afa2 var(--room-art,url('./assets/sunbreak-room.webp')) 72% center/cover no-repeat;
   box-shadow:0 12px 68px #142933a8;
   user-select:none;
 }
@@ -127,9 +127,9 @@ button:focus-visible { outline:3px solid #fffdeb; outline-offset:4px; }
 .callout-guide { position:absolute; inset:0; z-index:4; pointer-events:none; }
 .callout-guide::before { position:absolute; content:""; border:2px solid #fff4cc; width:7%; aspect-ratio:1; border-radius:50%; translate:-50% -50%; opacity:0; }
 .callout-guide::before { left:var(--spot-x); top:var(--spot-y); }
-.close-up { background:#94beb3 var(--exam-art,url('./assets/visit/window-close.webp')) left center/cover no-repeat; }
+.close-up { background:#94beb3 var(--exam-art,url('./assets/window-close.webp')) left center/cover no-repeat; }
 .close-up::before { top:13%; left:2%; height:53%; width:91%; opacity:.18; background:#e1f6d9; transform:skewX(-20deg) rotate(-13deg); animation:window-light 8s ease-in-out infinite; }
-#clinic[data-scene="hands"] .close-up { background:#8db9ad var(--sink-art,url('./assets/visit/window-sink.webp')) center/cover no-repeat; }
+#clinic[data-scene="hands"] .close-up { background:#8db9ad var(--sink-art,url('./assets/window-sink.webp')) center/cover no-repeat; }
 
 .jaw { width:92%; top:51%; }
 .tooth img { filter:drop-shadow(0 2px 1px #7e444936); }
@@ -161,8 +161,8 @@ button:focus-visible { outline:3px solid #fffdeb; outline-offset:4px; }
 .dental-suds { opacity:.94; }
 .clean-smile { height:25%; background:radial-gradient(circle at 30% 37%,#fff8cf 0 2.5%,transparent 3.4%),radial-gradient(circle at 76% 29%,#fffdf1 0 2%,transparent 3%); animation:room-glance 2.2s ease-in-out infinite; }
 .wash-hand { aspect-ratio:6/7; z-index:1; }
-.wash-palm { --wash-mask:var(--palm-art,url('./assets/visit/wash-palm-cuff.webp')); }
-.wash-back { --wash-mask:var(--back-hand-art,url('./assets/visit/wash-back-cuff.webp')); }
+.wash-palm { --wash-mask:var(--palm-art,url('./assets/wash-palm-cuff.webp')); }
+.wash-back { --wash-mask:var(--back-hand-art,url('./assets/wash-back-cuff.webp')); }
 .wash-surface { position:absolute; inset:0; }
 .wash-surface>img { height:100%; filter:drop-shadow(0 6px 5px #24475666); }
 .wash-mirror { transform:scaleX(-1); }
@@ -309,7 +309,7 @@ button:focus-visible { outline:3px solid #fffdeb; outline-offset:4px; }
   box-shadow:0 2px #689e9270;
 }
 #clinic[data-mode="start"] {
-  background:#1e4844 var(--title-art,url('./assets/visit/clinic-title.webp')) center/cover no-repeat;
+  background:#1e4844 var(--title-art,url('./assets/clinic-title.webp')) center/cover no-repeat;
 }
 .clinic-label {
   position:absolute;
@@ -813,7 +813,7 @@ button:focus-visible { outline:3px solid #fffdeb; outline-offset:4px; }
 .gap.side-tooth .socket-shape { scale:.92 .98; }
 .gap.front-tooth .socket-shape { scale:.98 1.12; }
 .gap.outer-tooth .socket-shape { scale:.82 .85; }
-.socket-shape::before,.socket-shape::after { content:""; position:absolute; inset:11% 9%; -webkit-mask:var(--tooth-art,url('./assets/painted/tooth-whole.webp')) center/100% 100% no-repeat; mask:var(--tooth-art,url('./assets/painted/tooth-whole.webp')) center/100% 100% no-repeat; background:linear-gradient(#be6461,#a14c54 48%,#e99478); }
+.socket-shape::before,.socket-shape::after { content:""; position:absolute; inset:11% 9%; -webkit-mask:var(--tooth-art,url('./assets/tooth-whole.webp')) center/100% 100% no-repeat; mask:var(--tooth-art,url('./assets/tooth-whole.webp')) center/100% 100% no-repeat; background:linear-gradient(#be6461,#a14c54 48%,#e99478); }
 .socket-shape::after { inset:20% 17% 22%; background:linear-gradient(#4a1627,#692634 69%,#9a4c50); }
 .feedback.seat-glint { width:3.1%; border-radius:12%; clip-path:polygon(50% 0,63% 35%,100% 50%,63% 64%,50% 100%,36% 64%,0 50%,36% 35%); box-shadow:none; animation:seat-glint .43s ease-out both; }
 @keyframes tooth-seat { from { transform:translateY(-14%); opacity:.76; } 68% { transform:translateY(3%); } }
@@ -983,8 +983,8 @@ button:focus-visible { outline:3px solid #fffdeb; outline-offset:4px; }
 .lung-slot,.lung-loose { aspect-ratio:282/420; min-height:0; }
 .lung-slot i { position:relative; width:100%; height:100%; background:linear-gradient(138deg,#9e714c,#e9bf92); -webkit-mask:var(--lung-mask) center/100% 100% no-repeat; mask:var(--lung-mask) center/100% 100% no-repeat; }
 .lung-slot i::after { content:""; position:absolute; inset:1.5% 2.1%; background:linear-gradient(152deg,#9c7457,#ba9171 60%,#d5a77e); -webkit-mask:var(--lung-mask) center/100% 100% no-repeat; mask:var(--lung-mask) center/100% 100% no-repeat; }
-.lung-slot.lung-0 { --lung-mask:var(--left-lung-art,url('./assets/visit/lung-left.webp')); aspect-ratio:283/420; }
-.lung-slot.lung-1 { --lung-mask:var(--right-lung-art,url('./assets/visit/lung-right.webp')); aspect-ratio:281/420; }
+.lung-slot.lung-0 { --lung-mask:var(--left-lung-art,url('./assets/lung-left.webp')); aspect-ratio:283/420; }
+.lung-slot.lung-1 { --lung-mask:var(--right-lung-art,url('./assets/lung-right.webp')); aspect-ratio:281/420; }
 .lung-slot.selected i { background:#ffe7aa; }
 .lung-slot.selected i::after { background:linear-gradient(140deg,#b78a5f,#e0b98e 65%,#efd5ad); }
 .lung-loose.carrying-piece { width:27.625cqw; }

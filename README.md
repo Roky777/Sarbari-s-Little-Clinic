@@ -14,4 +14,6 @@ Open http://localhost:8000/. Use `?debug=1` and tap **Playtest** to jump to an a
 
 The loading screen prepares the artwork, score, and sound effects before revealing Play. Sound starts after the player interacts, as required by browser autoplay controls.
 
-[Audio credits and licenses](audio-credits.html) · [Fredoka font license](assets/vendor/fredoka-LICENSE.txt)
+All release artwork, audio, and fonts are directly inside `assets/`.
+
+[Audio credits and licenses](audio-credits.html) · [Fredoka font license](assets/fredoka-LICENSE.txt)
