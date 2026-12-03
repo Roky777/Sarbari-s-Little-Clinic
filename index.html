@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#77ada8">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2218%22%20fill%3D%22%23191d2b%22%2F%3E%3Cg%20fill%3D%22%23d4b5ef%22%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2217%22%20r%3D%2212%22%2F%3E%3Ccircle%20cx%3D%2217%22%20cy%3D%2230%22%20r%3D%2212%22%2F%3E%3Ccircle%20cx%3D%2223%22%20cy%3D%2246%22%20r%3D%2212%22%2F%3E%3Ccircle%20cx%3D%2243%22%20cy%3D%2246%22%20r%3D%2212%22%2F%3E%3Ccircle%20cx%3D%2247%22%20cy%3D%2227%22%20r%3D%2212%22%2F%3E%3C%2Fg%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%229%22%20fill%3D%22%23f0be74%22%2F%3E%3C%2Fsvg%3E">
+  <link rel="stylesheet" href="./shared/launch.css">
+  <link rel="stylesheet" href="./visit.css">
+  <link rel="preload" href="./assets/visit/clinic-title.webp" as="image" fetchpriority="high">
+  <link rel="preload" href="./assets/visit/sunbreak-room.webp" as="image" fetchpriority="low">
+  <link rel="preload" href="./assets/visit/patient-tall.webp" as="image">
+  <link rel="preload" href="./assets/visit/flying-doctor.webp" as="image">
+  <title>Sarbari’s Little Clinic</title>
+</head>
+<body>
+  <section class="game-launch game-launch--clinic" aria-label="Sarbari’s Little Clinic loading screen">
+    <img class="launch-backdrop" src="./assets/visit/clinic-title.webp" alt="" fetchpriority="high" draggable="false">
+    <h1 class="clinic-label"><span>Sarbari’s Little</span> <strong>Clinic</strong></h1>
+    <div class="title-hover-shadow" aria-hidden="true"></div>
+    <div class="title-doctor" aria-hidden="true">
+      <img src="./assets/visit/flying-doctor.webp" alt="" draggable="false">
+    </div>
+    <div class="launch-actions">
+      <div class="launch-loading">
+        <p class="launch-label" role="status">Loading…</p>
+        <div class="launch-track">
+          <span class="launch-fill" aria-hidden="true"></span>
+          <progress class="launch-meter" max="100" value="0" aria-label="Loading Sarbari’s Little Clinic"></progress>
+          <span class="launch-percent" aria-hidden="true">0%</span>
+        </div>
+      </div>
+      <button type="button" class="launch-retry" hidden>Try again</button>
+    </div>
+  </section>
+  <main id="clinic" aria-label="Sarbari’s Little Clinic" data-mode="start" data-launch-inert inert>
+    <div id="picture"></div>
+    <nav class="toolbar" aria-label="Game controls">
+      <button type="button" id="back" class="corner" aria-label="Return to the doctor" hidden></button>
+      <button type="button" id="sound" class="corner" aria-label="Mute sound" aria-pressed="false"></button>
+    </nav>
+    <button type="button" id="debug-open" aria-haspopup="dialog" aria-controls="debug-menu" hidden>Playtest</button>
+    <dialog id="debug-menu" aria-labelledby="debug-title" aria-describedby="debug-note">
+      <header>
+        <h2 id="debug-title">Playtest Sarbari’s Little Clinic</h2>
+        <form method="dialog"><button type="submit">Close</button></form>
+      </header>
+      <p id="debug-note">Progress and sound changes in this tab are temporary.</p>
+      <output id="debug-status" aria-live="polite"></output>
+      <div class="debug-shortcuts" aria-label="Visit controls">
+        <button type="button" data-debug-action="restart" disabled>Restart activity</button>
+        <button type="button" data-debug-action="room">Clinic map</button>
+        <button type="button" data-debug-action="fresh">Fresh visit</button>
+        <button type="button" data-debug-action="title">Title screen</button>
+        <button type="button" data-debug-action="ending">Preview ending</button>
+      </div>
+      <div id="debug-activities"></div>
+    </dialog>
+    <div id="curtain" aria-hidden="true"><i></i><i></i></div>
+    <p class="sr-only" role="status" id="live"></p>
+  </main>
+  <script src="./shared/launch-watch.js"></script>
+  <script type="module" src="./visit.js"></script>
+</body>
+</html>
